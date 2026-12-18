@@ -25,7 +25,7 @@ All notable changes to this module are documented here; this project adheres to
   `--@protobuf//bazel/toolchains:prefer_prebuilt_protoc` was inert, because it
   redirects the toolchain the rule never consulted.
 
-  The cost was concrete: `aion/e2e` carried a `toolchains_llvm` block whose only
+  The cost was concrete: `gnomon/e2e` carried a `toolchains_llvm` block whose only
   purpose was to satisfy this, and alternated between LLVM 18.1.8 and 20.1.3 —
   18 links `libtinfo.so.5` and dies at exec on workers shipping `.so.6`; 20 loads
   but its tarball fills constrained runners. One root cause, two symptoms, no
