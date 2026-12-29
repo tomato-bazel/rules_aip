@@ -90,7 +90,7 @@ def _aip_lint_impl(ctx):
     flags = ["--set-exit-status"]
     flags += ["--disable-rule=%s" % r for r in ctx.attr.disable_rules]
     flags += ["--enable-rule=%s" % r for r in ctx.attr.enable_rules]
-    flags += ["--descriptor-set-in=%s" % desc.path]
+    flags.append("--descriptor-set-in=%s" % desc.path)
 
     extra_inputs = [desc]
     if ctx.file.config:
